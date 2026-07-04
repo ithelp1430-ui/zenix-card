@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Zenix IT Solutions//Digital Business Card//EN
+FN:Zenix IT Solutions
+ORG:Zenix IT Solutions
+TITLE:IT Solutions Provider
+TEL;TYPE=WORK,VOICE,pref:+94772711430
+TEL;TYPE=CELL,VOICE,msg:+94772711430
+EMAIL;TYPE=WORK,INTERNET,pref:sales@zenixitsolutions.com
+URL;TYPE=WORK:https://www.zenixitsolutions.com
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/zenixitsolutions?mibextid=wwXIfr
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/zenix-it-solutions/
+NOTE:Zenix IT Solutions - Sri Lanka. Providing innovative IT solutions for your business.
+REV:2026-07-04T10:46:00Z
+END:VCARD

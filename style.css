@@ -1,0 +1,486 @@
+:root {
+  --bg-color: #080c14;
+  --card-bg: rgba(13, 20, 35, 0.6);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --primary: #06b6d4; /* Cyan */
+  --primary-hover: #22d3ee;
+  --primary-glow: rgba(6, 182, 212, 0.4);
+  --whatsapp: #25d366;
+  --whatsapp-glow: rgba(37, 211, 102, 0.2);
+  --email: #f43f5e;
+  --email-glow: rgba(244, 63, 94, 0.2);
+  --phone: #3b82f6;
+  --phone-glow: rgba(59, 130, 246, 0.2);
+  --facebook: #1877f2;
+  --linkedin: #0a66c2;
+  --font-family: 'Outfit', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* Ambient floating background glows */
+.glow-bg-1, .glow-bg-2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.glow-bg-1 {
+  top: 15%;
+  left: -100px;
+  background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+  animation: float-slow 20s infinite alternate;
+}
+
+.glow-bg-2 {
+  bottom: 15%;
+  right: -100px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  animation: float-slow 24s infinite alternate-reverse;
+}
+
+@keyframes float-slow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.15); }
+  100% { transform: translate(-30px, 40px) scale(0.9); }
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 420px;
+  z-index: 1;
+}
+
+/* Premium Glassmorphic Card */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slide-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Profile Header */
+.profile-header {
+  margin-bottom: 30px;
+}
+
+.logo-container {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 18px;
+}
+
+.profile-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(13, 20, 35, 0.8);
+  background: #0d1423;
+  z-index: 2;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  z-index: 1;
+  opacity: 0.85;
+  animation: rotate-border 6s linear infinite, pulse-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes rotate-border {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(6, 182, 212, 0.2); }
+  100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.6); }
+}
+
+.company-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 30%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.company-tagline {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* Primary Action - Save Contact */
+.primary-action {
+  margin-bottom: 26px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 15px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 4px 20px var(--primary-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(6, 182, 212, 0.5), 0 0 10px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover::before {
+  left: 125%;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1.5px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0.5px);
+}
+
+/* Contact List Stack */
+.contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: transparent;
+  transition: var(--transition);
+}
+
+.contact-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.07);
+  transform: translateX(4px);
+}
+
+/* Hover highlights by contact types */
+.contact-item:hover#phoneLink::after {
+  background: var(--phone);
+}
+.contact-item:hover#phoneLink .icon-wrapper {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--phone);
+  box-shadow: 0 0 10px var(--phone-glow);
+}
+
+.contact-item:hover#whatsappLink::after {
+  background: var(--whatsapp);
+}
+.contact-item:hover#whatsappLink .icon-wrapper {
+  background: rgba(37, 211, 102, 0.15);
+  color: var(--whatsapp);
+  box-shadow: 0 0 10px var(--whatsapp-glow);
+}
+
+.contact-item:hover#emailLink::after {
+  background: var(--email);
+}
+.contact-item:hover#emailLink .icon-wrapper {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--email);
+  box-shadow: 0 0 10px var(--email-glow);
+}
+
+.contact-item:hover#webLink::after {
+  background: var(--primary);
+}
+.contact-item:hover#webLink .icon-wrapper {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.contact-details .label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+}
+
+.contact-details .value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-all;
+  text-align: left;
+}
+
+.chevron {
+  color: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-item:hover .chevron {
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+/* Social Row Styling */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.social-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-icon:hover {
+  transform: translateY(-4px);
+  color: #ffffff;
+}
+
+.social-icon.facebook:hover {
+  background: var(--facebook);
+  border-color: var(--facebook);
+  box-shadow: 0 0 15px rgba(24, 119, 242, 0.4);
+}
+
+.social-icon.linkedin:hover {
+  background: var(--linkedin);
+  border-color: var(--linkedin);
+  box-shadow: 0 0 15px rgba(10, 102, 194, 0.4);
+}
+
+/* Card Footer */
+.card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 22px;
+}
+
+.copyright {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.25);
+  margin-top: 12px;
+  letter-spacing: 0.2px;
+}
+
+/* Toast Feedback */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: rgba(13, 20, 35, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--primary);
+  color: var(--text-primary);
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 100;
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+  .card {
+    padding: 28px 18px;
+    border-radius: 24px;
+  }
+  .company-name {
+    font-size: 1.6rem;
+  }
+  .company-tagline {
+    font-size: 0.88rem;
+  }
+  .contact-item {
+    padding: 12px 14px;
+  }
+}
